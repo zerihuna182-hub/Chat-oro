@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AI Chat - Single Index</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+
+    .box {
+      max-width: 600px;
+      margin: auto;
+      margin-top: 40px;
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      width: 80%;
+    }
+
+    #chatArea {
+      display: none;
+    }
+
+    #chat {
+      text-align: left;
+      height: 300px;
+      overflow-y: auto;
+      background: #111827;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .user { color: #38bdf8; }
+    .ai { color: #4ade80; }
+  </style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="box" id="loginArea">
+  <h2>🔐 Login (Email)</h2>
+  <input id="email" placeholder="Email kee galchi..." />
+  <br>
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- CHAT -->
+<div class="box" id="chatArea">
+  <h2>🤖 AI Chat Assistant</h2>
+
+  <div id="chat"></div>
+
+  <input id="msg" placeholder="Gaaffii barreessi..." />
+  <br>
+  <button onclick="send()">Ergi</button>
+</div>
+
+<script>
+
+let userEmail = "";
+
+// LOGIN FUNCTION
+function login(){
+  let email = document.getElementById("email").value;
+
+  if(email === ""){
+    alert("Email galchi!");
+    return;
+  }
+
+  userEmail = email;
+
+  document.getElementById("loginArea").style.display = "none";
+  document.getElementById("chatArea").style.display = "block";
+
+  add("ai", "Akkam " + userEmail + " 👋 Gaaffii kee naaf barreessi.");
+}
+
+// ADD MESSAGE
+function add(type, text){
+  document.getElementById("chat").innerHTML +=
+    `<p class="${type}"><b>${type.toUpperCase()}:</b> ${text}</p>`;
+}
+
+// SIMPLE AI (OFFLINE SMART LOGIC)
+function aiReply(q){
+
+  q = q.toLowerCase();
+
+  if(q.includes("computer") || q.includes("kompiitar")){
+    return "Computer jechuun maashina odeeffannoo kuusu, hojjetu fi xiinxalu dha.";
+  }
+
+  if(q.includes("internet")){
+    return "Internet jechuun network addunyaa guutuu wal qunnamsiisu dha.";
+  }
+
+  if(q.includes("who are you")){
+    return "Ani AI chatbot si gargaaru dha.";
+  }
+
+  if(q.includes("akkam") || q.includes("hello")){
+    return "Akkam! Gaaffii kee naaf dhiyeessi.";
+  }
+
+  return "Dhiifama, ani amma gaaffii kana hin beeku. Garuu na gaafadhu itti fufii.";
+}
+
+// SEND MESSAGE
+function send(){
+  let msg = document.getElementById("msg").value;
+
+  if(msg === "") return;
+
+  add("user", msg);
+
+  let reply = aiReply(msg);
+
+  setTimeout(() => {
+    add("ai", reply);
+  }, 500);
+
+  document.getElementById("msg").value = "";
+}
+
+</script>
+
+</body>
+</html>
